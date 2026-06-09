@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+}
+
+@font-face {
+  font-family: theinhardt;
+  src: url(Theinhardt-Regular.otf);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-size: 2em;
+  background: #000;
+  color: #ff0000;
+  font-family: theinhardt;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 200 !important;
+}
+
+h1 {
+  font-weight: 200 !important;
+  font-size: 5.5em;
+  line-height: 0px;
+}
+
+#restartFade {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+html[data-restart-fade="1"] #restartFade {
+  opacity: 1;
+}
+
+#canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+}
+
+/* cacher les vidéos/audio HTML (pas display:none — Chrome ne décode pas) */
+video,
+audio,
+.media-hidden {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* OVERLAY START */
+#startOverlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.9)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transition: opacity 1s ease;
+}
+
+#startOverlayInner {
+  padding: 16px 24px;
+  border-radius: 999px;
+  text-align: center;
+
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#startOverlayInner p {
+  margin: 0;
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Name</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script>
+      if (sessionStorage.getItem("restartFadeIn")) {
+        document.documentElement.dataset.restartFade = "1";
+      }
+    </script>
+  </head>
+  <body>
+    <div id="restartFade" aria-hidden="true"></div>
+
+    <!-- CANVAS PRINCIPAL -->
+    <canvas id="canvas"></canvas>
+
+    <!-- VIDÉOS -->
+    <!-- vidéo de fond : muette au chargement (autoplay), son activé après le 1er clic -->
+    <video id="bgVideo" class="media-hidden" src="media/soundtoy_rush/backgroundv2.mp4" preload="auto" playsinline loop muted autoplay></video>
+
+    <!-- clips thème : éléments créés dynamiquement depuis THEME_VIDEO_POOLS -->
+    <!-- stems audio : créés dynamiquement depuis media/sons -->
+
+    <!-- OVERLAY START -->
+    <!--
+    <div id="startOverlay">
+      <div id="startOverlayInner">
+        <h1>sound fragments</h1>
+        <p>Click to start</p>
+        <div
+          style="
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 15px;
+            font-size: 0.7em;
+            line-height: 40px;
+          "
+        >
+          <p>audio on</p>
+          <i class="fa-solid fa-volume-high"></i>
+        </div>
+      </div>
+    </div>-->
+
+    <script src="https://use.fontawesome.com/b219f80601.js"></script>
+
+    <script src="src/main.js"></script>
+  </body>
+</html>
